@@ -1,0 +1,53 @@
+Project Title : Pulse Width Modulation implementation with System Verilog with FPGA Board , Breadboard , Wires and LEDs.
+Design Code
+
+module pwm_jf (
+    input logic clk,
+    output logic ledB,
+    output logic ledC,
+    output logic ledD
+);
+    // Counter and pulse/period length parameters for each LED
+    integer counterB = 0;
+    integer counterC = 0;
+    integer counterD = 0;
+
+    integer periodLengthB = 25000000;   // 4 Hz (0.25-second period) for ledB
+    integer pulseLengthB = 6250000;    // 25% duty cycle for ledB
+
+    integer periodLengthC = 50000000;  // 2 Hz (0.5-second period) for ledC
+    integer pulseLengthC = 25000000;   // 50% duty cycle for ledC
+
+    integer periodLengthD = 100000000; // 1 Hz (1-second period) for ledD
+    integer pulseLengthD = 75000000;   // 75% duty cycle for ledD
+
+    // Sequential block triggered on the positive edge of the clock
+    always_ff @(posedge clk) begin
+        // Counter for ledB (4 Hz)
+        if (counterB < periodLengthB - 1) begin
+            counterB <= counterB + 1;
+        end else begin
+            counterB <= 0;
+        end
+
+        // Counter for ledC (2 Hz)
+        if (counterC < periodLengthC - 1) begin
+            counterC <= counterC + 1;
+        end else begin
+            counterC <= 0;
+        end
+
+        // Counter for ledD (1 Hz)
+        if (counterD < periodLengthD - 1) begin
+            counterD <= counterD + 1;
+        end else begin
+            counterD <= 0;
+        end
+    end
+
+    // Assign output based on the counter value
+    assign ledB = (counterB < pulseLengthB) ? 1 : 0;
+    assign ledC = (counterC < pulseLengthC) ? 1 : 0;
+    assign ledD = (counterD < pulseLengthD) ? 1 : 0;
+
+endmodule
